@@ -1,0 +1,2 @@
+-- Seed SQL file for Greg School database initialization
+-- Schema & Initial Seed data
