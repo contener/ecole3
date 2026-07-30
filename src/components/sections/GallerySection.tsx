@@ -9,24 +9,24 @@ export function GallerySection() {
 
   const galleryImages = [
     {
-      url: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop",
-      title: "Salle de cours moderne",
+      url: "/images/hero-building.jpg",
+      title: "Bâtiment principal & Balcons des Élèves",
     },
     {
-      url: "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop",
-      title: "Laboratoire d'Informatique & TP",
+      url: "/images/campus-facade.jpg",
+      title: "Façade & Entrée du Campus",
     },
     {
-      url: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop",
-      title: "Travaux de groupe guidés",
+      url: "/images/kids-singing.jpg",
+      title: "Chant & Activités Maternelle",
     },
     {
-      url: "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=800&auto=format&fit=crop",
-      title: "Bâtiment du Campus Akwa",
+      url: "/images/students-flags-1.jpg",
+      title: "Célébration des Élèves du Primaire",
     },
     {
-      url: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800&auto=format&fit=crop",
-      title: "Cérémonie de remise des diplômes",
+      url: "/images/students-flags-2.jpg",
+      title: "Rassemblement des Élèves & Enseignants",
     },
   ];
 
@@ -36,10 +36,10 @@ export function GallerySection() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-heading">
-            Un aperçu de la vie à l'{SITE_CONFIG.shortName}
+            Galerie Photos de l'{SITE_CONFIG.shortName}
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
-            Découvrez nos infrastructures, l'ambiance des cours et les grands événements.
+            Photos réelles de nos bâtiments, élèves et activités à Bangui.
           </p>
         </div>
 
@@ -58,7 +58,7 @@ export function GallerySection() {
           <div
             key={idx}
             onClick={() => setSelectedPhoto(img.url)}
-            className="relative h-44 rounded-2xl overflow-hidden border border-slate-100 shadow-card hover:shadow-card-hover group cursor-pointer"
+            className="relative h-48 rounded-2xl overflow-hidden border border-slate-100 shadow-card hover:shadow-card-hover group cursor-pointer"
           >
             <img
               src={img.url}

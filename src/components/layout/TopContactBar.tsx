@@ -12,7 +12,7 @@ export function TopContactBar() {
         </div>
         <div>
           <span className="text-[11px] font-semibold text-slate-400 block uppercase tracking-wider">
-            Téléphone
+            Téléphone RCA
           </span>
           <a
             href={`tel:${SITE_CONFIG.contact.phoneClean}`}
@@ -30,11 +30,11 @@ export function TopContactBar() {
         </div>
         <div className="overflow-hidden">
           <span className="text-[11px] font-semibold text-slate-400 block uppercase tracking-wider">
-            Email
+            E-mail Officiel
           </span>
           <a
             href={`mailto:${SITE_CONFIG.contact.email}`}
-            className="text-xs font-bold text-slate-800 hover:text-brand-blue transition-colors truncate block"
+            className="text-[11px] font-bold text-slate-800 hover:text-brand-blue transition-colors truncate block"
           >
             {SITE_CONFIG.contact.email}
           </a>
@@ -48,10 +48,11 @@ export function TopContactBar() {
         </div>
         <div>
           <span className="text-[11px] font-semibold text-slate-400 block uppercase tracking-wider">
-            Adresse
+            Localisation RCA
           </span>
-          <p className="text-xs font-bold text-slate-800 leading-tight">
-            {SITE_CONFIG.contact.address}
+          <p className="text-[11px] font-bold text-slate-800 leading-tight">
+            {SITE_CONFIG.contact.address} <br />
+            <span className="text-[10px] text-slate-500 font-normal">Q. Bruxelles / Bimbo</span>
           </p>
         </div>
       </div>

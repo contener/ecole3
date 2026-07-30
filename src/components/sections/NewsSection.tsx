@@ -25,16 +25,23 @@ export function NewsSection({ newsList, onSelectArticle }: NewsSectionProps) {
     }
   };
 
+  const realImages = [
+    "/images/students-flags-1.jpg",
+    "/images/kids-singing.jpg",
+    "/images/students-flags-2.jpg",
+    "/images/campus-facade.jpg",
+  ];
+
   return (
     <section id="actualites" className="mb-12">
       {/* Section Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-heading">
-            Actualités & nouveautés
+            Actualités & Vie de l'Établissement
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
-            Suivez la vie académique, les réussites et les événements de Greg School.
+            Suivez les temps forts, examens et activités des élèves à Bangui.
           </p>
         </div>
 
@@ -49,9 +56,9 @@ export function NewsSection({ newsList, onSelectArticle }: NewsSectionProps) {
         </button>
       </div>
 
-      {/* 4 Cards Grid matching im2.png */}
+      {/* 4 Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {newsList.map((item) => (
+        {newsList.map((item, idx) => (
           <div
             key={item.id}
             onClick={() => onSelectArticle(item)}
@@ -60,7 +67,7 @@ export function NewsSection({ newsList, onSelectArticle }: NewsSectionProps) {
             {/* Thumbnail Image */}
             <div className="relative h-40 w-full overflow-hidden bg-slate-100">
               <img
-                src={item.image}
+                src={realImages[idx % realImages.length]}
                 alt={item.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
@@ -98,7 +105,7 @@ export function NewsSection({ newsList, onSelectArticle }: NewsSectionProps) {
                 </p>
               </div>
 
-              {/* Lire la suite CTA link button */}
+              {/* Read more CTA link */}
               <div className="pt-2 flex items-center gap-1 text-xs font-bold text-brand-blue group-hover:translate-x-0.5 transition-transform">
                 <span>Lire la suite</span>
                 <ArrowRight className="w-3.5 h-3.5" />

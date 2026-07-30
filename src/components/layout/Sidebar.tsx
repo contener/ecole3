@@ -21,7 +21,6 @@ import {
   MapPin,
   Clock,
   ChevronDown,
-  ChevronRight,
   Send,
   Facebook,
   Instagram,
@@ -29,7 +28,6 @@ import {
   Youtube,
 } from "lucide-react";
 
-// Map string icon names to Lucide components
 const iconMap: Record<string, React.ElementType> = {
   Home,
   Info,
@@ -51,11 +49,10 @@ interface SidebarProps {
 }
 
 export function Sidebar({ onOpenContactModal, onSelectOption }: SidebarProps) {
-  // State to track active primary button and expanded menu options (Step 2 feature)
   const [activeItemId, setActiveItemId] = useState<string>("accueil");
   const [expandedItemIds, setExpandedItemIds] = useState<Record<string, boolean>>({
     accueil: false,
-    formations: true, // open by default for rich visual showcase
+    formations: true,
   });
 
   const toggleExpand = (itemId: string, e: React.MouseEvent) => {
@@ -68,7 +65,6 @@ export function Sidebar({ onOpenContactModal, onSelectOption }: SidebarProps) {
 
   const handleItemClick = (itemId: string, href: string) => {
     setActiveItemId(itemId);
-    // Smooth scroll to section if hash link
     if (href.startsWith("#")) {
       const element = document.querySelector(href);
       if (element) {
@@ -155,7 +151,7 @@ export function Sidebar({ onOpenContactModal, onSelectOption }: SidebarProps) {
                 </div>
               </button>
 
-              {/* Step 2: Unfolding Sub-menu Options */}
+              {/* Sub-menu Options */}
               {hasOptions && isExpanded && (
                 <div className="mt-1 ml-4 pl-3 border-l-2 border-blue-100 space-y-1 py-1 animate-fadeIn">
                   {item.options?.map((opt) => (
@@ -182,21 +178,21 @@ export function Sidebar({ onOpenContactModal, onSelectOption }: SidebarProps) {
         })}
       </nav>
 
-      {/* Informations de contact Card (Matching im2.png exact design) */}
+      {/* Informations de contact Card */}
       <div className="p-4 border-t border-slate-100 bg-slate-50/60 m-3 rounded-2xl">
         <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3">
-          Informations de contact
+          Informations RCA
         </h4>
 
         <div className="space-y-2.5 text-xs text-slate-600">
           <a
             href={`tel:${SITE_CONFIG.contact.phoneClean}`}
-            className="flex items-center gap-2.5 hover:text-brand-blue transition-colors group"
+            className="flex items-start gap-2.5 hover:text-brand-blue transition-colors group"
           >
-            <div className="w-6 h-6 rounded-full bg-blue-100 text-brand-blue flex items-center justify-center flex-shrink-0 group-hover:bg-brand-blue group-hover:text-white transition-colors">
+            <div className="w-6 h-6 rounded-full bg-blue-100 text-brand-blue flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-brand-blue group-hover:text-white transition-colors">
               <Phone className="w-3 h-3" />
             </div>
-            <span className="font-medium text-[11px]">{SITE_CONFIG.contact.phone}</span>
+            <span className="font-semibold text-[10px] leading-tight">{SITE_CONFIG.contact.phone}</span>
           </a>
 
           <a
@@ -206,14 +202,16 @@ export function Sidebar({ onOpenContactModal, onSelectOption }: SidebarProps) {
             <div className="w-6 h-6 rounded-full bg-blue-100 text-brand-blue flex items-center justify-center flex-shrink-0 group-hover:bg-brand-blue group-hover:text-white transition-colors">
               <Mail className="w-3 h-3" />
             </div>
-            <span className="font-medium text-[11px] truncate">{SITE_CONFIG.contact.email}</span>
+            <span className="font-semibold text-[10px] truncate">{SITE_CONFIG.contact.email}</span>
           </a>
 
           <div className="flex items-start gap-2.5">
             <div className="w-6 h-6 rounded-full bg-blue-100 text-brand-blue flex items-center justify-center flex-shrink-0 mt-0.5">
               <MapPin className="w-3 h-3" />
             </div>
-            <span className="text-[11px] text-slate-600 leading-tight">{SITE_CONFIG.contact.address}</span>
+            <span className="text-[10px] text-slate-600 font-medium leading-tight">
+              {SITE_CONFIG.contact.addressFull}
+            </span>
           </div>
 
           <div className="flex items-start gap-2.5">

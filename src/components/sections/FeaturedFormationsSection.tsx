@@ -1,9 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { Formation } from "@/types/formation";
 import { formatCurrencyFCFA } from "@/lib/utils";
-import { ArrowRight, Clock, Award } from "lucide-react";
+import { ArrowRight, Clock, Award, Sparkles } from "lucide-react";
 
 interface FeaturedFormationsSectionProps {
   formations: Formation[];
@@ -14,46 +14,68 @@ export function FeaturedFormationsSection({
   formations,
   onSelectFormation,
 }: FeaturedFormationsSectionProps) {
+  const [selectedCat, setSelectedCat] = useState<string>("TOUS");
+
+  const categories = ["TOUS", "Santé & Médical", "Gestion & Commerce", "Artisanat & Mode", "Pédagogie & Éducation"];
+
+  const filteredFormations = selectedCat === "TOUS"
+    ? formations
+    : formations.filter(f => f.category.includes(selectedCat) || (selectedCat === "Santé & Médical" && f.category.includes("Santé")));
+
   return (
     <section id="formations" className="mb-12">
       {/* Section Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
         <div>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-2">
+            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+            <span>Enseignement Technique & Qualifiant</span>
+          </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-heading">
-            Nos formations phares
+            Nos 14 Formations Professionnelles
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
-            Des cursus certifiants conçus pour l'accès direct au marché du travail.
+            Des cursus qualifiants préparant directement aux métiers de la santé, gestion, artisanat et éducation.
           </p>
         </div>
 
-        <button
-          onClick={() => {
-            if (formations[0]) onSelectFormation(formations[0]);
-          }}
-          className="text-xs sm:text-sm font-bold text-brand-blue hover:text-brand-blue-hover flex items-center gap-1 group"
-        >
-          <span>Voir toutes les formations</span>
-          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </button>
+        {/* Category Pills */}
+        <div className="flex flex-wrap items-center gap-2">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setSelectedCat(cat)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                selectedCat === cat
+                  ? "bg-brand-blue text-white shadow-sm"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* 5 Formations Grid matching im2.png layout */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {formations.map((item) => (
+      {/* Formations Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {filteredFormations.map((item) => (
           <div
             key={item.id}
             onClick={() => onSelectFormation(item)}
             className="bg-white rounded-2xl border border-slate-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group"
           >
             {/* Image Thumbnail */}
-            <div className="relative h-36 w-full overflow-hidden bg-slate-100">
+            <div className="relative h-40 w-full overflow-hidden bg-slate-100">
               <img
                 src={item.image}
                 alt={item.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+              <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-brand-gold text-slate-950 text-[10px] font-black uppercase">
+                {item.category}
+              </span>
             </div>
 
             {/* Content Body */}
@@ -72,7 +94,7 @@ export function FeaturedFormationsSection({
                 </div>
 
                 {/* Title */}
-                <h3 className="text-sm font-bold text-slate-900 mb-1 group-hover:text-brand-blue transition-colors line-clamp-1">
+                <h3 className="text-sm font-extrabold text-slate-900 mb-1 group-hover:text-brand-blue transition-colors line-clamp-1">
                   {item.title}
                 </h3>
 

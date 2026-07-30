@@ -4,7 +4,7 @@ export interface Formation {
   title: string;
   category: string;
   duration: string;
-  level: 'Débutant' | 'Intermédiaire' | 'Avancé' | 'Tous niveaux';
+  level: string;
   priceFCFA: number;
   description: string;
   fullDescription?: string;

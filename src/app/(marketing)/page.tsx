@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { getFeaturedFormations } from "@/services/formations.service";
+import { getFormations } from "@/services/formations.service";
 import { getFeaturedNews } from "@/services/news.service";
 import { Formation } from "@/types/formation";
 import { Article } from "@/types/article";
@@ -9,6 +9,7 @@ import { Article } from "@/types/article";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
+import { SchoolLevelsSection } from "@/components/sections/SchoolLevelsSection";
 import { FeaturedFormationsSection } from "@/components/sections/FeaturedFormationsSection";
 import { NewsSection } from "@/components/sections/NewsSection";
 import { GallerySection } from "@/components/sections/GallerySection";
@@ -28,7 +29,7 @@ export default function HomePage() {
 
   useEffect(() => {
     async function loadData() {
-      const formRes = await getFeaturedFormations();
+      const formRes = await getFormations();
       const newsRes = await getFeaturedNews();
       setFormations(formRes);
       setNewsList(newsRes);
@@ -38,37 +39,40 @@ export default function HomePage() {
 
   return (
     <div className="space-y-8">
-      {/* 1. Hero Banner */}
+      {/* 1. Hero Banner with real Providence building & high visibility background */}
       <HeroSection onOpenContactModal={() => setIsContactOpen(true)} />
 
       {/* 2. Quick Contact Stats Bar */}
       <TopContactBar />
 
-      {/* 3. Pourquoi choisir Greg School ? */}
+      {/* 3. Pourquoi choisir Institut Providence Bilingue ? */}
       <WhyChooseUsSection />
 
-      {/* 4. Nos formations phares */}
+      {/* 4. Niveaux Scolaires (Maternelle, Primaire, Lycée Séries A-B-C-D-AB-S) */}
+      <SchoolLevelsSection />
+
+      {/* 5. Nos 14 Formations Professionnelles */}
       <FeaturedFormationsSection
         formations={formations}
         onSelectFormation={(item) => setSelectedFormation(item)}
       />
 
-      {/* 5. Actualités & nouveautés */}
+      {/* 6. Actualités & nouveautés */}
       <NewsSection
         newsList={newsList}
         onSelectArticle={(item) => setSelectedArticle(item)}
       />
 
-      {/* 6. Un aperçu de la vie à Greg School */}
+      {/* 7. Un aperçu de la vie à l'Institut Providence */}
       <GallerySection />
 
-      {/* 7. Bandeau CTA */}
+      {/* 8. Bandeau CTA */}
       <CtaBanner
         onOpenContactModal={() => setIsContactOpen(true)}
         onOpenAdmissionModal={() => setIsAdmissionOpen(true)}
       />
 
-      {/* Modals for items clicked */}
+      {/* Modals */}
       <DetailModal
         isOpen={!!selectedFormation}
         onClose={() => setSelectedFormation(null)}

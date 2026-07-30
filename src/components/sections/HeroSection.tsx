@@ -15,46 +15,52 @@ export function HeroSection({ onOpenContactModal }: HeroSectionProps) {
   };
 
   return (
-    <section id="hero" className="relative bg-slate-900 text-white rounded-3xl overflow-hidden shadow-2xl mb-8">
-      {/* Background Image with Dark Overlay */}
+    <section id="hero" className="relative bg-slate-950 text-white rounded-3xl overflow-hidden shadow-2xl mb-8 min-h-[480px]">
+      {/* Background Image - Real Providence School Building with balconies & students in green uniforms */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600&auto=format&fit=crop"
-          alt="Institut Providence Bilingue Campus"
-          className="w-full h-full object-cover opacity-30 scale-105 transition-transform duration-10000 ease-out hover:scale-100"
+          src="/images/hero-building.jpg"
+          alt="Bâtiment Institut Providence Bilingue avec Éleves"
+          className="w-full h-full object-cover object-top opacity-75 scale-100 transition-all duration-1000"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/90 to-transparent"></div>
+        {/* Subtle Gradient overlay for crystal clear contrast while keeping the building highly visible */}
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-slate-950/30"></div>
       </div>
 
       {/* Content Container */}
       <div className="relative z-10 max-w-4xl px-8 py-16 sm:py-20 lg:py-24 space-y-6">
         {/* Excellence Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-brand-gold text-xs font-semibold tracking-wide">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md border border-brand-gold/40 text-brand-gold text-xs font-semibold tracking-wide shadow-lg">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Établissement Bilingue d'Excellence à Douala</span>
+          <span>Établissement Bilingue & Professionnel à Bangui (RCA)</span>
         </div>
 
         {/* Hero Title */}
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading tracking-tight leading-tight text-white drop-shadow-sm">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading tracking-tight leading-tight text-white drop-shadow-md">
           Bienvenue à <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-white to-amber-300">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-amber-200 to-amber-400">
             {SITE_CONFIG.name}
           </span>
         </h1>
 
         {/* Hero Subtitle */}
-        <p className="text-slate-200 text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
+        <p className="text-slate-100 text-base sm:text-lg max-w-2xl font-medium leading-relaxed drop-shadow-sm">
           {SITE_CONFIG.description}
         </p>
+
+        {/* Location Subtext */}
+        <div className="text-xs text-amber-200 font-semibold bg-black/40 px-4 py-2 rounded-xl border border-white/10 max-w-xl backdrop-blur-sm">
+          📍 {SITE_CONFIG.contact.addressFull}
+        </div>
 
         {/* CTA Buttons */}
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <button
             onClick={scrollToFormations}
-            className="px-6 py-3.5 bg-brand-blue hover:bg-brand-blue-hover text-white text-xs sm:text-sm font-bold rounded-xl shadow-lg shadow-blue-600/30 hover:shadow-xl hover:shadow-blue-600/40 transition-all duration-200 flex items-center gap-2.5 active:scale-95 group"
+            className="px-6 py-3.5 bg-brand-blue hover:bg-brand-blue-hover text-white text-xs sm:text-sm font-bold rounded-xl shadow-lg shadow-blue-600/40 hover:shadow-xl transition-all duration-200 flex items-center gap-2.5 active:scale-95 group"
           >
             <BookOpen className="w-4 h-4" />
-            <span>Découvrir nos formations</span>
+            <span>Nos 14 Formations Professionnelles</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </button>
 
