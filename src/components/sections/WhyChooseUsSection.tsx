@@ -1,5 +1,6 @@
 import React from "react";
 import { GraduationCap, Users, BookOpen, HeartHandshake, Briefcase } from "lucide-react";
+import { SITE_CONFIG } from "@/constants/site";
 
 export function WhyChooseUsSection() {
   const pillars = [
@@ -35,14 +36,14 @@ export function WhyChooseUsSection() {
       {/* Section Heading */}
       <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-heading">
-          Pourquoi choisir <span className="text-brand-blue">Greg School</span> ?
+          Pourquoi choisir <span className="text-brand-blue">{SITE_CONFIG.name}</span> ?
         </h2>
         <p className="text-xs sm:text-sm text-slate-500 font-medium">
           Un environnement d'apprentissage moderne et stimulant.
         </p>
       </div>
 
-      {/* 5 Cards Row Grid matching im2.png */}
+      {/* 5 Cards Row Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {pillars.map((pillar, idx) => {
           const Icon = pillar.icon;

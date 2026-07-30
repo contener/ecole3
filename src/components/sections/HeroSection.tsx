@@ -20,7 +20,7 @@ export function HeroSection({ onOpenContactModal }: HeroSectionProps) {
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600&auto=format&fit=crop"
-          alt="Greg School Campus"
+          alt="Institut Providence Bilingue Campus"
           className="w-full h-full object-cover opacity-30 scale-105 transition-transform duration-10000 ease-out hover:scale-100"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/90 to-transparent"></div>
@@ -31,14 +31,14 @@ export function HeroSection({ onOpenContactModal }: HeroSectionProps) {
         {/* Excellence Badge */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-brand-gold text-xs font-semibold tracking-wide">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Établissement de Référence à Douala Akwa</span>
+          <span>Établissement Bilingue d'Excellence à Douala</span>
         </div>
 
         {/* Hero Title */}
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading tracking-tight leading-tight text-white drop-shadow-sm">
           Bienvenue à <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-white to-amber-300">
-            Greg School
+            {SITE_CONFIG.name}
           </span>
         </h1>
 
@@ -47,7 +47,7 @@ export function HeroSection({ onOpenContactModal }: HeroSectionProps) {
           {SITE_CONFIG.description}
         </p>
 
-        {/* CTA Buttons (Matching im2.png) */}
+        {/* CTA Buttons */}
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <button
             onClick={scrollToFormations}

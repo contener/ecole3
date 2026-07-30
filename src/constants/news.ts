@@ -8,14 +8,14 @@ export const NEWS_DATA: Article[] = [
     category: "NOUVEAUTÉ",
     date: "28 Mai 2024",
     summary: "Découvrez notre nouvelle formation en Intelligence Artificielle adaptée au marché actuel.",
-    content: "Greg School lance officiellement son nouveau cursus court dédié à l'Intelligence Artificielle et à la Data. Les étudiants y apprendront le Prompt Engineering, l'automatisation des tâches et l'utilisation de l'IA au service des entreprises.",
+    content: "L'Institut Providence Bilingue lance officiellement son nouveau cursus court dédié à l'Intelligence Artificielle et à la Data. Les étudiants y apprendront le Prompt Engineering, l'automatisation des tâches et l'utilisation de l'IA au service des entreprises.",
     image: "https://images.unsplash.com/photo-1677442136019-21780efad99a?q=80&w=800&auto=format&fit=crop",
     isFeatured: true
   },
   {
     id: "news-2",
     slug: "journee-portes-ouvertes-2024",
-    title: "Journée portes ouvertes Greg School 2024",
+    title: "Journée portes ouvertes Institut Providence 2024",
     category: "ÉVÉNEMENT",
     date: "25 Mai 2024",
     summary: "Venez découvrir nos locaux, nos formations et rencontrer notre équipe pédagogique.",

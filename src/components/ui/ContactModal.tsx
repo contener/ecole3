@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { X, Send, CheckCircle2 } from "lucide-react";
+import { SITE_CONFIG } from "@/constants/site";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -40,7 +41,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
         </button>
 
         <h2 className="text-2xl font-extrabold text-slate-900 font-heading mb-1">
-          Contactez Greg School
+          Contactez {SITE_CONFIG.shortName}
         </h2>
         <p className="text-xs text-slate-500 mb-6 font-medium">
           Remplissez ce formulaire et notre équipe vous recontactera sous 24 heures.
@@ -51,7 +52,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
             <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
             <h3 className="text-base font-bold text-emerald-900">Message envoyé avec succès !</h3>
             <p className="text-xs text-emerald-700">
-              Merci de contacter Greg School. Notre secrétariat à Akwa traitera votre demande immédiatement.
+              Merci de contacter l'{SITE_CONFIG.name}. Notre secrétariat à Akwa traitera votre demande immédiatement.
             </p>
           </div>
         ) : (

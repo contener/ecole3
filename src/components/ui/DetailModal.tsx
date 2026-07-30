@@ -1,10 +1,11 @@
 "use client";
 
 import React from "react";
-import { X, CheckCircle, GraduationCap, Clock, Award, Phone } from "lucide-react";
+import { X, CheckCircle, GraduationCap, Clock, Award } from "lucide-react";
 import { Formation } from "@/types/formation";
 import { Article } from "@/types/article";
 import { formatCurrencyFCFA } from "@/lib/utils";
+import { SITE_CONFIG } from "@/constants/site";
 
 interface DetailModalProps {
   isOpen: boolean;
@@ -43,7 +44,7 @@ export function DetailModal({
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-brand-blue text-xs font-bold">
               <GraduationCap className="w-4 h-4 text-brand-gold" />
-              <span>Information Greg School</span>
+              <span>Information {SITE_CONFIG.shortName}</span>
             </div>
             <h2 className="text-2xl font-extrabold text-slate-900 font-heading">{title}</h2>
             <p className="text-sm text-slate-600 leading-relaxed">{description}</p>
@@ -53,7 +54,7 @@ export function DetailModal({
                 À propos de cette section
               </h4>
               <p className="text-xs text-slate-500">
-                Greg School s'engage à offrir une formation pratique et disciplinée. Pour plus d'informations ou un entretien d'orientation, contactez le secrétariat.
+                {SITE_CONFIG.name} s'engage à offrir une formation pratique et disciplinée. Pour plus d'informations ou un entretien d'orientation, contactez le secrétariat.
               </p>
             </div>
 

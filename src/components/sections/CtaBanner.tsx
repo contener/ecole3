@@ -2,6 +2,7 @@
 
 import React from "react";
 import { GraduationCap, Mail, UserPlus } from "lucide-react";
+import { SITE_CONFIG } from "@/constants/site";
 
 interface CtaBannerProps {
   onOpenContactModal?: () => void;
@@ -27,12 +28,12 @@ export function CtaBanner({ onOpenContactModal, onOpenAdmissionModal }: CtaBanne
               Prêt à construire votre avenir ?
             </h2>
             <p className="text-sm text-blue-100 font-medium">
-              Rejoignez Greg School et développez vos compétences pour réussir demain.
+              Rejoignez {SITE_CONFIG.name} et développez vos compétences pour réussir demain.
             </p>
           </div>
         </div>
 
-        {/* Buttons (Matching im2.png exact color scheme) */}
+        {/* Buttons */}
         <div className="relative z-10 flex flex-wrap items-center justify-center gap-3 flex-shrink-0">
           <button
             onClick={onOpenContactModal}

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { X, UserPlus, CheckCircle2, GraduationCap } from "lucide-react";
 import { FORMATIONS_DATA } from "@/constants/formations";
+import { SITE_CONFIG } from "@/constants/site";
 
 interface AdmissionModalProps {
   isOpen: boolean;
@@ -49,7 +50,7 @@ export function AdmissionModal({ isOpen, onClose }: AdmissionModalProps) {
           Dossier de candidature
         </h2>
         <p className="text-xs text-slate-500 mb-6 font-medium">
-          Pré-inscrivez-vous à une formation Greg School.
+          Pré-inscrivez-vous à une formation de l'{SITE_CONFIG.name}.
         </p>
 
         {submitted ? (

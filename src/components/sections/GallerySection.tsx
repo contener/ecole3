@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ArrowRight, Maximize2, X } from "lucide-react";
+import { SITE_CONFIG } from "@/constants/site";
 
 export function GallerySection() {
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
@@ -35,7 +36,7 @@ export function GallerySection() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-heading">
-            Un aperçu de la vie à Greg School
+            Un aperçu de la vie à l'{SITE_CONFIG.shortName}
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
             Découvrez nos infrastructures, l'ambiance des cours et les grands événements.
@@ -51,7 +52,7 @@ export function GallerySection() {
         </button>
       </div>
 
-      {/* 5 Images Grid Row matching im2.png */}
+      {/* 5 Images Grid Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         {galleryImages.map((img, idx) => (
           <div

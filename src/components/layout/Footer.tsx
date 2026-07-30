@@ -21,7 +21,7 @@ export function Footer() {
   return (
     <footer id="footer" className="bg-white border-t border-slate-100 pt-12 pb-8 mt-12 select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Main 4 Columns + Newsletter Grid matching im2.png */}
+        {/* Main 4 Columns + Newsletter Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-slate-100">
           {/* Column 1: Brand & Socials */}
           <div className="lg:col-span-1 space-y-4">
@@ -144,9 +144,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar matching im2.png */}
+        {/* Bottom Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2024 Greg School. Tous droits réservés.</p>
+          <p>© 2024 {SITE_CONFIG.name}. Tous droits réservés.</p>
 
           <div className="flex items-center gap-6">
             <a href="#footer" className="hover:text-brand-blue transition-colors">
