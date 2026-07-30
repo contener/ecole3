@@ -13,6 +13,8 @@ import { SchoolLevelsSection } from "@/components/sections/SchoolLevelsSection";
 import { FeaturedFormationsSection } from "@/components/sections/FeaturedFormationsSection";
 import { NewsSection } from "@/components/sections/NewsSection";
 import { GallerySection } from "@/components/sections/GallerySection";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { FaqSection } from "@/components/sections/FaqSection";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { DetailModal } from "@/components/ui/DetailModal";
 import { ContactModal } from "@/components/ui/ContactModal";
@@ -38,8 +40,8 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="space-y-8">
-      {/* 1. Hero Banner with real Providence building & high visibility background */}
+    <div className="space-y-8 sm:space-y-12">
+      {/* 1. Hero Banner */}
       <HeroSection onOpenContactModal={() => setIsContactOpen(true)} />
 
       {/* 2. Quick Contact Stats Bar */}
@@ -57,16 +59,22 @@ export default function HomePage() {
         onSelectFormation={(item) => setSelectedFormation(item)}
       />
 
-      {/* 6. Actualités & nouveautés */}
+      {/* 6. Actualités & Vie de l'Établissement */}
       <NewsSection
         newsList={newsList}
         onSelectArticle={(item) => setSelectedArticle(item)}
       />
 
-      {/* 7. Un aperçu de la vie à l'Institut Providence */}
+      {/* 7. Témoignages Élèves & Parents */}
+      <TestimonialsSection />
+
+      {/* 8. Galerie Photos */}
       <GallerySection />
 
-      {/* 8. Bandeau CTA */}
+      {/* 9. FAQ Admissions & Formations */}
+      <FaqSection />
+
+      {/* 10. Bandeau CTA */}
       <CtaBanner
         onOpenContactModal={() => setIsContactOpen(true)}
         onOpenAdmissionModal={() => setIsAdmissionOpen(true)}
